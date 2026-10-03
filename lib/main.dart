@@ -1,10 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
 
+import 'core/constants/ad_constants.dart';
 import 'core/navigation/app_navigator.dart';
+import 'core/services/ad_service.dart';
 import 'core/services/storage_service.dart';
 import 'providers/shop_provider.dart';
 import 'providers/theme_provider.dart';
@@ -23,6 +27,9 @@ Future<void> main() async {
   await appThemeProvider.init();
 
   runApp(const WheelStudioApp());
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (AdConstants.isConfigured) unawaited(AdService.init());
+  });
 }
 
 class WheelStudioApp extends StatelessWidget {
@@ -43,9 +50,12 @@ class WheelStudioApp extends StatelessWidget {
 
           SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
             statusBarColor: Colors.transparent,
-            statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
-            systemNavigationBarColor: isDark ? preset.darkBackground : preset.background,
-            systemNavigationBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+            statusBarIconBrightness:
+                isDark ? Brightness.light : Brightness.dark,
+            systemNavigationBarColor:
+                isDark ? preset.darkBackground : preset.background,
+            systemNavigationBarIconBrightness:
+                isDark ? Brightness.light : Brightness.dark,
           ));
 
           return MaterialApp(
@@ -55,7 +65,8 @@ class WheelStudioApp extends StatelessWidget {
             theme: preset.lightTheme(),
             darkTheme: preset.darkTheme(),
             themeMode: theme.themeMode,
-            builder: (context, child) => CoinRewardListener(child: child ?? const SizedBox.shrink()),
+            builder: (context, child) =>
+                CoinRewardListener(child: child ?? const SizedBox.shrink()),
             localizationsDelegates: const [
               GlobalMaterialLocalizations.delegate,
               GlobalWidgetsLocalizations.delegate,

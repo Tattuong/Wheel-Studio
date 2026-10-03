@@ -23,7 +23,7 @@ class HomeScreen extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: isDark ? AppColors.darkBackground : AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: PageBackgroundHeader(
         height: 220,
         child: CustomScrollView(
@@ -100,7 +100,7 @@ class _ToolCard extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Material(
-      color: isDark ? AppColors.darkSurface : Colors.white,
+      color: Theme.of(context).colorScheme.surface,
       borderRadius: BorderRadius.circular(22),
       elevation: isDark ? 0 : 2,
       shadowColor: Colors.black12,

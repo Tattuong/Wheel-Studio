@@ -19,11 +19,10 @@ class HistoryScreen extends StatelessWidget {
     final tools = context.watch<ToolsProvider>();
     final shop = context.watch<ShopProvider>();
     final history = tools.history;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final dateFmt = DateFormat('MMM d, HH:mm');
 
     return Scaffold(
-      backgroundColor: isDark ? AppColors.darkBackground : AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(title: Text(AppStrings.t(context, 'navHistory'))),
       body: PageBackgroundHeader(
         height: 120,

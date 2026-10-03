@@ -40,10 +40,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final shop = context.watch<ShopProvider>();
     final theme = context.watch<ThemeProvider>();
     final tools = context.watch<ToolsProvider>();
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
     return Scaffold(
-      backgroundColor: isDark ? AppColors.darkBackground : AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: Text(AppStrings.t(context, 'settingsTitle')),
         actions: [
@@ -74,7 +72,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           const SizedBox(height: 8),
           ListTile(
-            leading: const Icon(Icons.restart_alt_outlined, color: AppColors.primary),
+            leading: Icon(Icons.restart_alt_outlined, color: Theme.of(context).colorScheme.primary),
             title: Text(AppStrings.t(context, 'resetToDefault')),
             subtitle: const Text('Theme, background & panel skin'),
             onTap: () async {
@@ -158,7 +156,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           if (!shop.isBillingDisabled && shop.billing.isAvailable)
             ListTile(
-              leading: const Icon(Icons.restore_rounded, color: AppColors.primary),
+              leading: Icon(Icons.restore_rounded, color: Theme.of(context).colorScheme.primary),
               title: Text(AppStrings.t(context, 'restorePurchases')),
               subtitle: Text(AppStrings.t(context, 'restorePurchasesDesc')),
               trailing: shop.isPurchasing
@@ -252,7 +250,7 @@ class _InfoTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Icon(icon, color: AppColors.primary),
+      leading: Icon(icon, color: Theme.of(context).colorScheme.primary),
       title: Text(title),
       subtitle: Text(subtitle, style: const TextStyle(fontSize: 12)),
     );

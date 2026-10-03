@@ -3,7 +3,6 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../core/constants/app_colors.dart';
 import '../providers/shop_provider.dart';
 
 class ToolPanel extends StatelessWidget {
@@ -43,7 +42,7 @@ class ToolPanel extends StatelessWidget {
       width: double.infinity,
       padding: padding ?? const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: isDark ? AppColors.darkSurface : Colors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(skin.borderRadius),
         border: skin.showBorder
             ? Border.all(color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.2))
